@@ -1,0 +1,41 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test:crypto": "node --test src/lib/invitations/crypto.test.mjs",
+    "test:cases": "node --test src/lib/cases/store.test.mjs",
+    "test:chain-sync": "node --test src/lib/chain/sync.test.mjs",
+    "test:privy-server": "node --test src/lib/privy/server.test.mjs",
+    "test:faucet": "node --test src/lib/faucet/funder.test.mjs",
+    "generate:confirmed-invite": "node scripts/generate-confirmed-invitation.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.124.0",
+    "@privy-io/node": "^0.34.0",
+    "@privy-io/react-auth": "^3.40.0",
+    "@upstash/redis": "^1.38.4",
+    "ethers": "^6.17.0",
+    "next": "16.3.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.4",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "allowScripts": {
+    "unrs-resolver@1.12.2": true
+  },
+  "type": "module"
+}
