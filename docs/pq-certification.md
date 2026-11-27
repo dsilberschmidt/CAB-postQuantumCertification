@@ -35,7 +35,8 @@ D2E82762A0802ACC017A0F6C6D6596024A0B7BECED3C245998CEB6D9B77992D5
 - Ethereum RPC redundancy and diagnostics tests: 19 passed.
 - QoreChain RPC tests: 8 passed.
 - Cross-chain integration tests: 8 passed.
-- Total: 119 passed, 0 failed.
+- Certificate workflow tests: 4 passed.
+- Total: 123 passed, 0 failed.
 
 ## Web integration
 
@@ -65,6 +66,9 @@ See development-security.md for Docker isolation and dependency limitations.
 - No independent cryptographic signature verification.
 - Original Ethereum consent signatures remain ECDSA.
 - Certification is not a fully post-quantum protocol.
-- Browser interaction and full end-to-end testing remain pending.
-- Automatic registration of new certificates remains pending.
+- Browser interaction and Ethereum unavailability handling tested with simulated Upstash.
+- Successful live browser verification and full end-to-end testing remain pending.
+- Assisted certificate preparation and registration implemented in pq-workflow.mjs.
+- Live workflow execution and registry persistence from Docker remain pending.
+- Registry updates assume a single operator; concurrent writes are not supported.
 - Provider availability and historical data retention are not guaranteed.
