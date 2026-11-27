@@ -9,6 +9,8 @@ import type { Contribution } from "../../../lib/cases/types.ts";
 import { ContributionForm } from "./contribution-form.tsx";
 import { SummaryPoller } from "./summary-poller.tsx";
 import { BackerFlow } from "./backer-flow.tsx";
+import { PQCertificatePanel } from "./pq-certificate-panel.tsx";
+import { getPQCertificate } from "../../../lib/chain/pq-registry";
 
 export default async function CaseDetailPage({
   params,
@@ -56,6 +58,12 @@ export default async function CaseDetailPage({
             )}
           </p>
         </section>
+
+        <PQCertificatePanel
+          key={caseId}
+          caseId={caseId}
+          registered={getPQCertificate(caseId) !== null}
+        />
 
         <section className="flex flex-col gap-6">
           <h2 className="text-base font-semibold text-stone-900">
