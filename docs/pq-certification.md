@@ -30,7 +30,34 @@ D2E82762A0802ACC017A0F6C6D6596024A0B7BECED3C245998CEB6D9B77992D5
 - Original CAB web tests: 54 passed.
 - Certificate generation tests: 3 passed.
 - Certificate verification tests: 12 passed.
-- Total: 69 passed, 0 failed.
+- Certificate registry tests: 2 passed.
+- Ethereum receipt verification tests: 13 passed.
+- Ethereum RPC redundancy and diagnostics tests: 19 passed.
+- QoreChain RPC tests: 8 passed.
+- Cross-chain integration tests: 8 passed.
+- Total: 119 passed, 0 failed.
+
+## Web integration
+
+- On-demand verification from the public case page.
+- Ethereum canonical block and finality checks.
+- Automatic RPC fallback with diagnostic warnings.
+- Independent certificate verification API.
+- Distinct states for unavailable, failed and verified certificates.
+- Cross-chain verification tested with real blockchain responses.
+- TypeScript and Next.js build passed.
+- API error handling and panel rendering tested offline.
+
+## Operational maintenance
+
+Ethereum providers: Blockreq and PublicNode.
+QoreChain provider: api-testnet.qore.host.
+
+Provider failures trigger automatic fallback where available.
+Recovery and failure diagnostics are recorded.
+Certificate references are currently registered in a static JSON file.
+
+See development-security.md for Docker isolation and dependency limitations.
 
 ## Limitations
 
@@ -38,4 +65,6 @@ D2E82762A0802ACC017A0F6C6D6596024A0B7BECED3C245998CEB6D9B77992D5
 - No independent cryptographic signature verification.
 - Original Ethereum consent signatures remain ECDSA.
 - Certification is not a fully post-quantum protocol.
-- Web integration and end-to-end testing remain pending.
+- Browser interaction and full end-to-end testing remain pending.
+- Automatic registration of new certificates remains pending.
+- Provider availability and historical data retention are not guaranteed.
